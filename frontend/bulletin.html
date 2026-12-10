@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>现场简报</title>
+<style>
+  body { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; margin: 0; color: #24292f; }
+  nav { padding: 10px 16px; border-bottom: 1px solid #e2e5e9; font-size: 14px; }
+  nav a { color: #2f6f4f; text-decoration: none; margin-right: 12px; }
+  main { max-width: 720px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 20px; }
+  #bulletin-meta { color: #57606a; font-size: 13px; }
+  #bulletin { font-size: 16px; line-height: 1.7; }
+  /* 打印读者入口时只输出简报本身，与编辑台打印结果一致 */
+  @media print {
+    .no-print { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<nav class="no-print"><a href="/">返回工作台</a><a href="/desk.html">编辑台</a></nav>
+<main>
+  <h1>现场简报</h1>
+  <p id="bulletin-meta"></p>
+  <article id="bulletin" aria-label="现场简报正文"></article>
+</main>
+<script type="module" src="./reader.js"></script>
+</body>
+</html>

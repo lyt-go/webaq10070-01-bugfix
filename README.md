@@ -61,6 +61,15 @@ npm run build
 | 密钥扫描 | `secrets` | 密钥扫描 | 扫描对象、命中规则、处理方式 |
 | 部署验证 | `deploy` | 部署验证 | 部署环境、验证脚本、通过标记 |
 
+## 现场简报
+
+- `frontend/desk.html` 编辑台：草稿与对外发布分离。保存时草稿（含 `<!-- 校对：... -->` 校对备注）存入
+  `localStorage` 的 `field-bulletin:draft`，重开可取回；只有清理后可阅读的正文（段落、强调、换行）
+  才写入 `field-bulletin:published` 对外发布。整篇只剩校对备注时只存草稿，不影响对外生效的简报，
+  保存结果会标明本次是否实际发布。
+- `frontend/bulletin.html` 读者入口：只展示当前对外生效的发布记录，与编辑台核对同一次发布
+  （版本号 + 发布时间）；两个页面打印时都只输出这份正文。旧键 `field-bulletin` 自动迁移。
+
 ## 约定
 
 - 所有模块共享 `frontend/src/views/WorkbenchView.vue|tsx`，读写统一走
